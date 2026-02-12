@@ -1,0 +1,30 @@
+<div class="search-filter">
+  <mat-form-field appearance="outline" class="search-field">
+    <mat-label>{{ placeholder }}</mat-label>
+    <input matInput [value]="searchTerm" (input)="onSearchInput($any($event.target).value)">
+    <mat-icon matPrefix>search</mat-icon>
+    <button *ngIf="searchTerm" mat-icon-button matSuffix (click)="clearSearch()">
+      <mat-icon>close</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <div class="filter-controls" *ngIf="filters.length > 0">
+    <mat-form-field *ngFor="let filter of filters" appearance="outline" class="filter-field">
+      <mat-label>{{ filter.label }}</mat-label>
+      <mat-select *ngIf="filter.type === 'select'"
+                  [value]="activeFilters[filter.key] || ''"
+                  (selectionChange)="onFilterSelect(filter.key, $event.value)">
+        <mat-option value="">All</mat-option>
+        <mat-option *ngFor="let opt of filter.options" [value]="opt.value">
+          {{ opt.label }}
+        </mat-option>
+      </mat-select>
+      <input *ngIf="filter.type === 'text'" matInput
+             [value]="activeFilters[filter.key] || ''"
+             (input)="onFilterSelect(filter.key, $any($event.target).value)">
+    </mat-form-field>
+    <button mat-stroked-button (click)="clearFilters()" *ngIf="hasActiveFilters()">
+      Clear Filters
+    </button>
+  </div>
+</div>

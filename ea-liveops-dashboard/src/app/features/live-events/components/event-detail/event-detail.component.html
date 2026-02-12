@@ -1,0 +1,34 @@
+<div class="event-detail" *ngIf="!loading && event">
+  <div class="detail-header">
+    <button mat-icon-button (click)="goBack()"><mat-icon>arrow_back</mat-icon></button>
+    <h2>{{ event.name }}</h2>
+    <app-status-badge [status]="event.status"></app-status-badge>
+    <div class="header-actions">
+      <button mat-stroked-button (click)="editEvent()"><mat-icon>edit</mat-icon> Edit</button>
+      <button *ngIf="event.status === 'draft'" mat-raised-button color="primary" (click)="changeStatus('scheduled')">Schedule</button>
+      <button *ngIf="event.status === 'scheduled'" mat-raised-button color="primary" (click)="changeStatus('active')">Activate</button>
+      <button *ngIf="event.status === 'active'" mat-raised-button (click)="changeStatus('completed')">Complete</button>
+    </div>
+  </div>
+
+  <div class="detail-grid">
+    <app-metric-card title="Game" [value]="event.gameTitle" icon="sports_esports"></app-metric-card>
+    <app-metric-card title="Type" [value]="event.type" icon="category"></app-metric-card>
+    <app-metric-card title="Participants" [value]="event.currentParticipants || 0" icon="people"></app-metric-card>
+    <app-metric-card title="Budget" [value]="event.budget || 0" icon="attach_money"></app-metric-card>
+  </div>
+
+  <mat-card class="info-card">
+    <mat-card-content>
+      <p><strong>Description:</strong> {{ event.description }}</p>
+      <p><strong>Start:</strong> {{ event.startDate | date:'medium' }}</p>
+      <p><strong>End:</strong> {{ event.endDate | date:'medium' }}</p>
+      <p><strong>Created by:</strong> {{ event.createdBy }}</p>
+      <p><strong>Tags:</strong> <mat-chip *ngFor="let tag of event.tags">{{ tag }}</mat-chip></p>
+    </mat-card-content>
+  </mat-card>
+
+  <app-reward-config [rewards]="event.rewards" [readonly]="true"></app-reward-config>
+</div>
+
+<app-loading-spinner *ngIf="loading"></app-loading-spinner>

@@ -1,0 +1,87 @@
+<div class="analytics-dashboard">
+  <div class="dashboard-header">
+    <h1>Player Analytics</h1>
+    <mat-form-field appearance="outline">
+      <mat-label>Game Title</mat-label>
+      <mat-select [value]="selectedGame" (selectionChange)="onGameChange($event.value)">
+        <mat-option *ngFor="let game of gameOptions" [value]="game">{{ game }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="kpi-grid" *ngIf="summary && !loading">
+    <app-metric-card
+      title="Daily Active Users"
+      [value]="formatNumber(summary.dau)"
+      icon="people"
+      color="primary"
+      trend="up"
+      trendValue="+3.2%">
+    </app-metric-card>
+    <app-metric-card
+      title="Monthly Active Users"
+      [value]="formatNumber(summary.mau)"
+      icon="groups"
+      color="primary"
+      trend="up"
+      trendValue="+1.8%">
+    </app-metric-card>
+    <app-metric-card
+      title="Concurrent Users"
+      [value]="formatNumber(summary.ccu)"
+      icon="wifi_tethering"
+      color="accent"
+      trend="neutral"
+      trendValue="0.0%">
+    </app-metric-card>
+    <app-metric-card
+      title="Avg Session Length"
+      [value]="summary.avgSessionLength + ' min'"
+      icon="timer"
+      trend="up"
+      trendValue="+0.5 min">
+    </app-metric-card>
+    <app-metric-card
+      title="New Players Today"
+      [value]="formatNumber(summary.newPlayersToday)"
+      icon="person_add"
+      trend="down"
+      trendValue="-2.1%">
+    </app-metric-card>
+    <app-metric-card
+      title="D1 Retention"
+      [value]="summary.d1Retention + '%'"
+      icon="replay"
+      color="accent"
+      trend="up"
+      trendValue="+1.3%">
+    </app-metric-card>
+    <app-metric-card
+      title="D7 Retention"
+      [value]="summary.d7Retention + '%'"
+      icon="date_range"
+      trend="neutral"
+      trendValue="+0.1%">
+    </app-metric-card>
+    <app-metric-card
+      title="Revenue (24h)"
+      [value]="'$' + formatNumber(summary.revenue24h)"
+      icon="attach_money"
+      color="primary"
+      trend="up"
+      trendValue="+5.4%">
+    </app-metric-card>
+  </div>
+
+  <app-loading-spinner *ngIf="loading" message="Loading analytics..."></app-loading-spinner>
+
+  <div class="charts-section" *ngIf="!loading">
+    <div class="chart-row">
+      <app-player-count-chart [dauData]="dauData" [ccuData]="ccuData"></app-player-count-chart>
+    </div>
+    <div class="chart-row">
+      <app-retention-funnel [gameTitle]="selectedGame"></app-retention-funnel>
+      <app-session-heatmap [gameTitle]="selectedGame"></app-session-heatmap>
+    </div>
+  </div>
+</div>

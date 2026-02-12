@@ -1,0 +1,8 @@
+.event-detail { padding: 24px; }
+.detail-header {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+  h2 { margin: 0; flex: 1; }
+}
+.header-actions { display: flex; gap: 8px; }
+.detail-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.info-card { margin-bottom: 24px; p { margin: 8px 0; font-size: 14px; } }

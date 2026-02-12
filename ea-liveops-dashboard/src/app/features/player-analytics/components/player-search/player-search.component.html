@@ -1,0 +1,15 @@
+<div class="player-search">
+  <h2>Player Search</h2>
+  <app-search-filter
+    placeholder="Search by gamertag or player ID..."
+    (searchChange)="onSearch($event)">
+  </app-search-filter>
+  <app-data-table
+    [columns]="columns"
+    [data]="players"
+    [loading]="loading"
+    [pageSize]="20"
+    emptyMessage="No players found"
+    (rowClick)="onRowClick($event)">
+  </app-data-table>
+</div>

@@ -1,0 +1,21 @@
+<div class="date-range-picker">
+  <div class="presets" *ngIf="showPresets">
+    <button *ngFor="let preset of presets"
+            mat-stroked-button
+            [class.active]="selectedPreset === preset.label"
+            (click)="selectPreset(preset)">
+      {{ preset.label }}
+    </button>
+  </div>
+  <div class="date-inputs">
+    <mat-form-field appearance="outline">
+      <mat-label>Start Date</mat-label>
+      <input matInput type="date" [value]="startDate | date:'yyyy-MM-dd'" (change)="onStartDateChange($any($event.target).value)">
+    </mat-form-field>
+    <mat-icon>arrow_forward</mat-icon>
+    <mat-form-field appearance="outline">
+      <mat-label>End Date</mat-label>
+      <input matInput type="date" [value]="endDate | date:'yyyy-MM-dd'" (change)="onEndDateChange($any($event.target).value)">
+    </mat-form-field>
+  </div>
+</div>

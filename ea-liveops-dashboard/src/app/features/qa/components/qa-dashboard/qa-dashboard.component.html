@@ -1,0 +1,40 @@
+<div class="qa-dashboard">
+  <h1>QA Automation</h1>
+
+  <div class="kpi-grid" *ngIf="!loading">
+    <app-metric-card title="Test Runs" [value]="stats.totalRuns" icon="play_circle"></app-metric-card>
+    <app-metric-card title="Pass Rate" [value]="stats.passRate + '%'" icon="check_circle" [color]="stats.passRate > 90 ? 'accent' : 'warn'"></app-metric-card>
+    <app-metric-card title="Avg Duration" [value]="stats.avgDuration + ' min'" icon="timer"></app-metric-card>
+    <app-metric-card title="Flaky Tests" [value]="stats.flakyCount" icon="warning" color="warn"></app-metric-card>
+  </div>
+
+  <div class="coverage-section" *ngIf="coverageHealth">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Coverage Health</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="health-overview">
+          <span class="grade" [ngClass]="'grade-' + coverageHealth.grade">{{ coverageHealth.grade }}</span>
+          <div>
+            <p class="health-score">{{ coverageHealth.score }}%</p>
+            <p class="health-summary">{{ coverageHealth.summary }}</p>
+          </div>
+        </div>
+        <div *ngIf="coverageHealth.criticalModules.length > 0" class="critical-modules">
+          <strong>Critical Modules:</strong>
+          <mat-chip-list>
+            <mat-chip *ngFor="let mod of coverageHealth.criticalModules" color="warn" selected>{{ mod }}</mat-chip>
+          </mat-chip-list>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <app-loading-spinner *ngIf="loading" message="Loading QA data..."></app-loading-spinner>
+
+  <div class="recent-runs" *ngIf="!loading">
+    <h2>Recent Test Runs</h2>
+    <app-test-run-list [testRuns]="testRuns"></app-test-run-list>
+  </div>
+</div>

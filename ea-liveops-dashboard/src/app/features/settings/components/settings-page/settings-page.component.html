@@ -1,0 +1,42 @@
+<div class="settings-page">
+  <h1>Studio Settings</h1>
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <form *ngIf="!loading" [formGroup]="settingsForm" (ngSubmit)="onSave()">
+    <mat-card class="settings-card">
+      <mat-card-header><mat-card-title>General</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width"><mat-label>Studio Name</mat-label><input matInput formControlName="studioName"></mat-form-field>
+        <mat-form-field appearance="outline" class="full-width"><mat-label>Default Timezone</mat-label>
+          <mat-select formControlName="defaultTimezone">
+            <mat-option *ngFor="let tz of timezones" [value]="tz">{{ tz }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="settings-card">
+      <mat-card-header><mat-card-title>Notifications</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width"><mat-label>Notification Email</mat-label><input matInput formControlName="notificationEmail" type="email"></mat-form-field>
+        <mat-form-field appearance="outline" class="full-width"><mat-label>Slack Webhook URL</mat-label><input matInput formControlName="slackWebhookUrl"></mat-form-field>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card class="settings-card">
+      <mat-card-header><mat-card-title>Deployment</mat-card-title></mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline"><mat-label>Max Concurrent Deployments</mat-label><input matInput type="number" formControlName="maxConcurrentDeployments"></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Data Retention (days)</mat-label><input matInput type="number" formControlName="dataRetentionDays"></mat-form-field>
+        <div class="toggles">
+          <mat-slide-toggle formControlName="requireApprovalForProduction">Require approval for production deployments</mat-slide-toggle>
+          <mat-slide-toggle formControlName="autoRollbackEnabled">Auto-rollback on failure</mat-slide-toggle>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit" [disabled]="settingsForm.invalid">Save Settings</button>
+    </div>
+  </form>
+</div>
