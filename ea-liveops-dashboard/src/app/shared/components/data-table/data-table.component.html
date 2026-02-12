@@ -1,0 +1,71 @@
+<div class="data-table-container">
+  <div class="table-wrapper" [class.sticky-header]="stickyHeader">
+    <table class="data-table" *ngIf="!loading && displayedData.length > 0">
+      <thead>
+        <tr>
+          <th *ngIf="selectable" class="checkbox-col">
+            <mat-checkbox
+              [checked]="isAllSelected()"
+              (change)="toggleAllSelection()">
+            </mat-checkbox>
+          </th>
+          <th *ngFor="let col of columns"
+              [style.width]="col.width"
+              [class.sortable]="col.sortable"
+              (click)="onSort(col)">
+            {{ col.label }}
+            <span *ngIf="sortColumn === col.key" class="sort-icon">
+              {{ sortDirection === 'asc' ? '▲' : '▼' }}
+            </span>
+          </th>
+          <th *ngIf="actions.length > 0">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of displayedData; let i = index"
+            (click)="onRowClick(row)"
+            [class.selected]="selectedRows.has(i)">
+          <td *ngIf="selectable" class="checkbox-col">
+            <mat-checkbox
+              [checked]="selectedRows.has(i)"
+              (change)="toggleRowSelection(i)"
+              (click)="$event.stopPropagation()">
+            </mat-checkbox>
+          </td>
+          <td *ngFor="let col of columns" [attr.data-label]="col.label">
+            <span *ngIf="col.type !== 'badge'">{{ getCellValue(row, col) }}</span>
+            <app-status-badge *ngIf="col.type === 'badge'" [status]="row[col.key]"></app-status-badge>
+          </td>
+          <td *ngIf="actions.length > 0" class="actions-col">
+            <button *ngFor="let action of actions"
+                    mat-icon-button
+                    [style.display]="action.visible && !action.visible(row) ? 'none' : 'inline-flex'"
+                    (click)="action.handler(row); $event.stopPropagation()"
+                    [matTooltip]="action.label">
+              <mat-icon *ngIf="action.icon">{{ action.icon }}</mat-icon>
+              <span *ngIf="!action.icon">{{ action.label }}</span>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="loading" class="loading-state">
+      <app-loading-spinner></app-loading-spinner>
+    </div>
+
+    <div *ngIf="!loading && displayedData.length === 0" class="empty-state">
+      <mat-icon>inbox</mat-icon>
+      <p>{{ emptyMessage }}</p>
+    </div>
+  </div>
+
+  <div class="table-footer" *ngIf="totalPages > 1">
+    <span class="total-info">{{ totalItems }} total items</span>
+    <app-pagination
+      [currentPage]="currentPage"
+      [totalPages]="totalPages"
+      (pageChange)="onPageChange($event)">
+    </app-pagination>
+  </div>
+</div>

@@ -1,0 +1,53 @@
+<div class="player-detail" *ngIf="!loading && player">
+  <div class="detail-header">
+    <button mat-icon-button (click)="goBack()"><mat-icon>arrow_back</mat-icon></button>
+    <h2>{{ player.gamertag }}</h2>
+    <app-status-badge [status]="player.spendTier || 'free'"></app-status-badge>
+  </div>
+
+  <div class="detail-grid">
+    <app-metric-card title="Player ID" [value]="player.playerId" icon="fingerprint"></app-metric-card>
+    <app-metric-card title="Platform" [value]="player.platform" icon="devices"></app-metric-card>
+    <app-metric-card title="Region" [value]="player.region" icon="public"></app-metric-card>
+    <app-metric-card title="Total Playtime" [value]="(player.totalPlayTimeHours || player.totalPlaytime || 0) + 'h'" icon="timer"></app-metric-card>
+    <app-metric-card title="Sessions" [value]="player.sessionsPlayed || player.sessionsCount || 0" icon="login"></app-metric-card>
+    <app-metric-card title="Total Spend" [value]="'$' + player.totalSpend" icon="payments"></app-metric-card>
+    <app-metric-card title="Level" [value]="player.level" icon="military_tech"></app-metric-card>
+    <app-metric-card title="Achievements" [value]="player.achievementsUnlocked" icon="emoji_events"></app-metric-card>
+  </div>
+
+  <mat-card class="sessions-card">
+    <mat-card-header>
+      <mat-card-title>Recent Sessions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <table class="sessions-table">
+        <thead>
+          <tr>
+            <th>Session ID</th>
+            <th>Start Time</th>
+            <th>Duration</th>
+            <th>Game Mode</th>
+            <th>Events</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let session of sessions">
+            <td>{{ session.sessionId | truncate:12 }}</td>
+            <td>{{ session.startTime | date:'short' }}</td>
+            <td>{{ session.duration | duration }}</td>
+            <td>{{ session.gameMode }}</td>
+            <td>{{ session.eventsCount }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </mat-card-content>
+  </mat-card>
+</div>
+
+<app-loading-spinner *ngIf="loading" message="Loading player data..."></app-loading-spinner>
+<div *ngIf="!loading && !player" class="not-found">
+  <mat-icon>person_off</mat-icon>
+  <h3>Player not found</h3>
+  <button mat-raised-button color="primary" (click)="goBack()">Back to Search</button>
+</div>

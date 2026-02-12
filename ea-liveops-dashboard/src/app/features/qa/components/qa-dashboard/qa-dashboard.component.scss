@@ -1,0 +1,13 @@
+.qa-dashboard { padding: 24px; h1 { margin: 0 0 24px 0; font-size: 28px; } }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.coverage-section { margin-bottom: 24px; }
+.health-overview { display: flex; align-items: center; gap: 24px; }
+.grade { font-size: 64px; font-weight: 700; width: 80px; height: 80px; display: flex; align-items: center; justify-content: center; border-radius: 12px; }
+.grade-A { background: #e8f5e9; color: #2e7d32; }
+.grade-B { background: #e3f2fd; color: #1565c0; }
+.grade-C { background: #fff3e0; color: #e65100; }
+.grade-D, .grade-F { background: #fce4ec; color: #c62828; }
+.health-score { font-size: 24px; font-weight: 600; margin: 0; }
+.health-summary { color: #666; margin: 4px 0 0 0; }
+.critical-modules { margin-top: 16px; }
+.recent-runs { h2 { margin: 0 0 16px 0; } }

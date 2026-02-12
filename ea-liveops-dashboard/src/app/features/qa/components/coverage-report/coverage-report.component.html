@@ -1,0 +1,30 @@
+<div class="coverage-report">
+  <h2>Coverage Report</h2>
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+
+  <div *ngIf="report && !loading">
+    <div class="overall-stats">
+      <div class="stat-box"><span class="stat-value">{{ report.lineCoverage }}%</span><span class="stat-label">Line Coverage</span></div>
+      <div class="stat-box"><span class="stat-value">{{ report.branchCoverage }}%</span><span class="stat-label">Branch Coverage</span></div>
+      <div class="stat-box"><span class="stat-value">{{ report.functionCoverage }}%</span><span class="stat-label">Function Coverage</span></div>
+    </div>
+
+    <app-chart-wrapper [chartType]="'bar'" [chartData]="chartData" height="300px" title="Coverage by Module"></app-chart-wrapper>
+
+    <div *ngIf="gaps.length > 0" class="gaps-section">
+      <h3>Coverage Gaps</h3>
+      <table class="gaps-table">
+        <thead><tr><th>Module</th><th>Coverage</th><th>Gap</th><th>Priority</th><th>Est. Effort</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let gap of gaps">
+            <td>{{ gap.moduleName }}</td>
+            <td>{{ gap.lineCoverage }}%</td>
+            <td>{{ gap.gap | number:'1.1-1' }}%</td>
+            <td><app-status-badge [status]="gap.priority"></app-status-badge></td>
+            <td>{{ gap.estimatedEffort }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

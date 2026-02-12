@@ -1,0 +1,8 @@
+.price-alerts { padding: 24px; }
+.alerts-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; h2 { margin: 0; } }
+.alert-form-card { padding: 16px; margin-bottom: 16px; }
+.form-row { display: flex; gap: 12px; mat-form-field { flex: 1; } }
+.alerts-list { display: flex; flex-direction: column; gap: 8px; }
+.alert-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+.alert-info { display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
+.alert-game { color: #999; }

@@ -1,0 +1,8 @@
+.item-pricing { padding: 24px; h2 { margin: 0 0 16px 0; } }
+.pricing-table {
+  width: 100%; border-collapse: collapse;
+  th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid #eee; font-size: 13px; }
+  th { font-weight: 600; color: #666; background: #fafafa; }
+  .positive { color: #4caf50; }
+  .negative { color: #f44336; }
+}

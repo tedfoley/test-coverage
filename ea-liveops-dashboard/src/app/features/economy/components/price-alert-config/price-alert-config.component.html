@@ -1,0 +1,37 @@
+<div class="price-alerts">
+  <div class="alerts-header">
+    <h2>Price Alerts</h2>
+    <button mat-raised-button color="primary" (click)="toggleForm()">
+      <mat-icon>{{ showForm ? 'close' : 'add' }}</mat-icon> {{ showForm ? 'Cancel' : 'New Alert' }}
+    </button>
+  </div>
+
+  <mat-card *ngIf="showForm" class="alert-form-card">
+    <form [formGroup]="alertForm" (ngSubmit)="createAlert()">
+      <div class="form-row">
+        <mat-form-field appearance="outline"><mat-label>Item Name</mat-label><input matInput formControlName="itemName"></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Condition</mat-label>
+          <mat-select formControlName="condition">
+            <mat-option value="above">Price Above</mat-option>
+            <mat-option value="below">Price Below</mat-option>
+            <mat-option value="change_pct">% Change</mat-option>
+          </mat-select>
+        </mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Threshold</mat-label><input matInput type="number" formControlName="threshold"></mat-form-field>
+      </div>
+      <button mat-raised-button color="primary" type="submit">Create Alert</button>
+    </form>
+  </mat-card>
+
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+  <div *ngIf="!loading" class="alerts-list">
+    <mat-card *ngFor="let alert of alerts" class="alert-item">
+      <div class="alert-info">
+        <strong>{{ alert.itemName }}</strong>
+        <span>{{ alert.condition === 'above' ? 'Price Above' : alert.condition === 'below' ? 'Price Below' : '% Change' }} {{ alert.threshold }}</span>
+        <span class="alert-game">{{ alert.gameTitle }}</span>
+      </div>
+      <mat-slide-toggle [checked]="alert.enabled"></mat-slide-toggle>
+    </mat-card>
+  </div>
+</div>

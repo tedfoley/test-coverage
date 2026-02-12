@@ -1,0 +1,12 @@
+.economy-dashboard { padding: 24px; }
+.dashboard-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;
+  h1 { margin: 0; font-size: 28px; font-weight: 600; }
+  mat-form-field { width: 250px; }
+}
+.kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+.ratio-card { margin-bottom: 24px; }
+.ratio-info { display: flex; align-items: center; gap: 16px; }
+.ratio-value { font-size: 36px; font-weight: 700; }
+.recommendation { color: #666; font-size: 14px; margin-top: 8px; }
+.charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }

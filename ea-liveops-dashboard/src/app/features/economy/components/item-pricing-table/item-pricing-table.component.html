@@ -1,0 +1,32 @@
+<div class="item-pricing">
+  <h2>Item Pricing</h2>
+  <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+  <table *ngIf="!loading" class="pricing-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Category</th>
+        <th>Current Price</th>
+        <th>Avg Price</th>
+        <th>24h Change</th>
+        <th>Min/Max</th>
+        <th>Health</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of priceHistories">
+        <td><strong>{{ item.itemName }}</strong></td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.currentPrice | number:'1.0-0' }}</td>
+        <td>{{ item.avgPrice | number:'1.0-0' }}</td>
+        <td [class.positive]="item.priceChange24h > 0" [class.negative]="item.priceChange24h < 0">
+          {{ item.priceChange24h > 0 ? '+' : '' }}{{ item.priceChange24h | number:'1.1-1' }}%
+        </td>
+        <td>{{ item.minPrice | number:'1.0-0' }} / {{ item.maxPrice | number:'1.0-0' }}</td>
+        <td>
+          <app-status-badge *ngIf="getHealthAssessment(item.itemId)" [status]="getHealthAssessment(item.itemId).volatilityLevel"></app-status-badge>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

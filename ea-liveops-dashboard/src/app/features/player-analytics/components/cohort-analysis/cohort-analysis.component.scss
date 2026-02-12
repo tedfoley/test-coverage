@@ -1,0 +1,13 @@
+.cohort-card {
+  mat-card-header { display: flex; justify-content: space-between; align-items: center; }
+}
+.segment-buttons {
+  display: flex; gap: 8px;
+  button.active { background: #1976d2; color: white; }
+}
+.cohort-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.cohort-table {
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 8px 12px; text-align: left; border-bottom: 1px solid #eee; font-size: 13px; }
+  th { font-weight: 600; color: #666; }
+}

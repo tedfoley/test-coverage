@@ -1,0 +1,17 @@
+<div class="event-list">
+  <div class="list-header">
+    <h2>Live Events</h2>
+    <button mat-raised-button color="primary" (click)="onCreateEvent()">
+      <mat-icon>add</mat-icon> Create Event
+    </button>
+  </div>
+
+  <app-data-table
+    [columns]="columns"
+    [data]="events"
+    [loading]="loading"
+    [pageSize]="15"
+    emptyMessage="No events found"
+    (rowClick)="onRowClick($event)">
+  </app-data-table>
+</div>

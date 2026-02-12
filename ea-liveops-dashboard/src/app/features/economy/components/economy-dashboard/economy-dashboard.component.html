@@ -1,0 +1,44 @@
+<div class="economy-dashboard">
+  <div class="dashboard-header">
+    <h1>Economy Monitor</h1>
+    <mat-form-field appearance="outline">
+      <mat-label>Game Title</mat-label>
+      <mat-select [value]="selectedGame" (selectionChange)="onGameChange($event.value)">
+        <mat-option *ngFor="let game of gameOptions" [value]="game">{{ game }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="kpi-grid" *ngIf="metrics && !loading">
+    <app-metric-card title="Currency in Circulation" [value]="formatNum(metrics.totalCurrencyInCirculation)" icon="account_balance" color="primary"></app-metric-card>
+    <app-metric-card title="Daily Inflow" [value]="formatNum(metrics.dailyCurrencyInflow)" icon="trending_up" trend="up" trendValue="+2.3%"></app-metric-card>
+    <app-metric-card title="Daily Outflow" [value]="formatNum(metrics.dailyCurrencyOutflow)" icon="trending_down" trend="down" trendValue="-1.1%"></app-metric-card>
+    <app-metric-card title="Net Flow" [value]="formatNum(metrics.netFlow)" icon="swap_vert" [trend]="metrics.netFlow > 0 ? 'up' : 'down'"></app-metric-card>
+    <app-metric-card title="Active Traders" [value]="formatNum(metrics.activeTraders)" icon="people"></app-metric-card>
+    <app-metric-card title="Total Transactions" [value]="formatNum(metrics.totalTransactions)" icon="receipt"></app-metric-card>
+    <app-metric-card title="Avg Transaction" [value]="'$' + metrics.avgTransactionValue" icon="payments"></app-metric-card>
+    <app-metric-card title="Inflation Rate" [value]="metrics.inflationRate + '%'" icon="show_chart" [color]="metrics.inflationRate > 5 ? 'warn' : 'default'"></app-metric-card>
+  </div>
+
+  <app-loading-spinner *ngIf="loading" message="Loading economy data..."></app-loading-spinner>
+
+  <div *ngIf="sinkSourceRatio" class="ratio-card">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Sink/Source Analysis</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="ratio-info">
+          <span class="ratio-value">{{ sinkSourceRatio.ratio | number:'1.2-2' }}</span>
+          <app-status-badge [status]="sinkSourceRatio.healthy ? 'healthy' : 'warning'" [customLabel]="sinkSourceRatio.healthy ? 'Balanced' : 'Imbalanced'"></app-status-badge>
+        </div>
+        <p class="recommendation">{{ sinkSourceRatio.recommendation }}</p>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <div class="charts-row" *ngIf="!loading">
+    <app-currency-flow-chart [gameTitle]="selectedGame"></app-currency-flow-chart>
+    <app-marketplace-activity [gameTitle]="selectedGame"></app-marketplace-activity>
+  </div>
+</div>

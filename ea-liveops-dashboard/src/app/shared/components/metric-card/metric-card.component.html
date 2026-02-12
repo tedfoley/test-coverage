@@ -1,0 +1,19 @@
+<mat-card class="metric-card" [ngClass]="color">
+  <div class="metric-card-content" *ngIf="!loading">
+    <div class="metric-header">
+      <mat-icon *ngIf="icon" class="metric-icon">{{ icon }}</mat-icon>
+      <span class="metric-title">{{ title }}</span>
+    </div>
+    <div class="metric-value">{{ value }}</div>
+    <div class="metric-footer">
+      <span class="metric-subtitle" *ngIf="subtitle">{{ subtitle }}</span>
+      <span class="metric-trend" [ngClass]="trendClass" *ngIf="trendValue">
+        <mat-icon>{{ trendIcon }}</mat-icon>
+        {{ trendValue }}
+      </span>
+    </div>
+  </div>
+  <div class="metric-loading" *ngIf="loading">
+    <app-loading-spinner [diameter]="24"></app-loading-spinner>
+  </div>
+</mat-card>

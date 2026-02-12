@@ -1,0 +1,38 @@
+<mat-card class="cohort-card">
+  <mat-card-header>
+    <mat-card-title>Cohort Analysis</mat-card-title>
+    <div class="segment-buttons">
+      <button mat-stroked-button [class.active]="segmentBy === 'region'" (click)="onSegmentChange('region')">Region</button>
+      <button mat-stroked-button [class.active]="segmentBy === 'platform'" (click)="onSegmentChange('platform')">Platform</button>
+      <button mat-stroked-button [class.active]="segmentBy === 'spendTier'" (click)="onSegmentChange('spendTier')">Spend Tier</button>
+    </div>
+  </mat-card-header>
+  <mat-card-content>
+    <app-loading-spinner *ngIf="loading"></app-loading-spinner>
+    <div *ngIf="!loading" class="cohort-grid">
+      <app-chart-wrapper [chartType]="'doughnut'" [chartData]="chartData" height="250px"></app-chart-wrapper>
+      <div class="cohort-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Segment</th>
+              <th>Count</th>
+              <th>% of Total</th>
+              <th>Avg Playtime</th>
+              <th>Avg Spend</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let cohort of cohortData">
+              <td>{{ cohort.group }}</td>
+              <td>{{ cohort.count | number }}</td>
+              <td>{{ cohort.percentage | number:'1.1-1' }}%</td>
+              <td>{{ cohort.avgPlaytime | number:'1.0-0' }}h</td>
+              <td>{{ cohort.avgSpend | currency }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </mat-card-content>
+</mat-card>

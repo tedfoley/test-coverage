@@ -1,0 +1,43 @@
+<div class="event-calendar">
+  <div class="calendar-header">
+    <button mat-icon-button (click)="previousMonth()"><mat-icon>chevron_left</mat-icon></button>
+    <h2>{{ monthNames[currentMonth] }} {{ currentYear }}</h2>
+    <button mat-icon-button (click)="nextMonth()"><mat-icon>chevron_right</mat-icon></button>
+  </div>
+
+  <div class="calendar-grid">
+    <div class="weekday-header" *ngFor="let day of weekDays">{{ day }}</div>
+    <div *ngFor="let cell of calendarDays"
+         class="calendar-cell"
+         [class.empty]="cell.day === 0"
+         [class.today]="cell.isToday"
+         [class.has-events]="cell.events.length > 0"
+         (click)="selectDay(cell)">
+      <span class="day-number" *ngIf="cell.day > 0">{{ cell.day }}</span>
+      <div class="event-dots" *ngIf="cell.events.length > 0">
+        <span *ngFor="let event of cell.events.slice(0, 3)"
+              class="event-dot"
+              [ngClass]="'status-' + event.status"
+              [matTooltip]="event.name">
+        </span>
+        <span *ngIf="cell.events.length > 3" class="more-events">+{{ cell.events.length - 3 }}</span>
+      </div>
+    </div>
+  </div>
+
+  <mat-card *ngIf="selectedDay && selectedDay.events.length > 0" class="day-detail">
+    <mat-card-header>
+      <mat-card-title>Events on {{ monthNames[currentMonth] }} {{ selectedDay.day }}</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngFor="let event of selectedDay.events" class="event-item">
+        <app-status-badge [status]="event.status"></app-status-badge>
+        <div class="event-info">
+          <strong>{{ event.name }}</strong>
+          <span class="event-game">{{ event.gameTitle }}</span>
+          <span class="event-type">{{ event.type }}</span>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
